@@ -13,10 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20', cache: 'npm' }
-      - run: npm install
-        working-directory: ./backend
-      - run: npm run test
-        working-directory: ./backend
+      - working-directory: ./backend
+        run: npm install
+      - working-directory: ./backend
+        run: npm run test
 
      # ── Job 2: Deploy (only if tests passed) ─────────
   deploy:
