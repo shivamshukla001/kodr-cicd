@@ -15,8 +15,8 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
-          # Tells the action exactly where to find the lockfile
           cache-dependency-path: ./backend/package-lock.json
+      
       - working-directory: ./backend
         run: npm install
       - working-directory: ./backend
