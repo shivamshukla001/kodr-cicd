@@ -11,6 +11,15 @@ app.get('/', (req, res) => {
     res.status(200).json({ message: 'Hello, World!' });
 });
 
+app.get('/api/user', async (req, res) => {
+    try {
+        const users = await userModel.find();
+        res.status(200).json(users);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+})
+
 app.post("/api/user", async (req, res) => {
 
     const { name, email } = req.body;
