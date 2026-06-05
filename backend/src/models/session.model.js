@@ -13,7 +13,7 @@ const sessionSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-sessionSchema.index({ createdAt: 1 }, { expireAfterSeconds: 7 * 24 * 60 * 60 });
+sessionSchema.index({ updatedAt: 1 }, { expireAfterSeconds: 7 * 24 * 60 * 60 });
 
 sessionSchema.pre("save", async function () {
     if (!this.isModified("refreshToken")) {
@@ -22,6 +22,12 @@ sessionSchema.pre("save", async function () {
     this.refreshToken = await bcrypt.hash(this.refreshToken, 10);
 });
 
+sessionSchema.pre("findOneAndUpdate", async function () {
+    const update = this.getUpdate();
+    if (update.refreshToken) {
+        update.refreshToken = await bcrypt.hash(update.refreshToken, 10);
+    }
+});
 const Session = mongoose.model("Session", sessionSchema);
 
 export default Session;

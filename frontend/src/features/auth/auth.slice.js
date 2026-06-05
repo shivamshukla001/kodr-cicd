@@ -15,6 +15,9 @@ const authSlice = createSlice({
             state.user = action.payload.user;
             state.accessToken = action.payload.accessToken;
         },
+        setAccessToken: (state, action) => {
+            state.accessToken = action.payload;
+        },
         setAuthError: (state, action) => {
             state.error = action.payload;
         },
@@ -24,5 +27,5 @@ const authSlice = createSlice({
     },
 });
 
-export const { setAuthState, setAuthError, setAuthLoading } = authSlice.actions;
+export const { setAuthState, setAccessToken, setAuthError, setAuthLoading } = authSlice.actions;
 export default authSlice.reducer;

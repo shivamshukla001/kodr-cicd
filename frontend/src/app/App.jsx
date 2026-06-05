@@ -2,15 +2,14 @@ import { useState } from 'react'
 import './App.css'
 import { Provider } from 'react-redux'
 import { store } from './app.store'
+import {RouterProvider} from "react-router"
+import router from './app.routes'
 
 function App() {
 
-
   return (
   <Provider store={store}>
-    <div className="App">
-      <h1>Hello World</h1>
-    </div>
+    <RouterProvider router={router} />
   </Provider>
   )
 }
